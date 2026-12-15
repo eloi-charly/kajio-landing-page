@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 import Image from "next/image";
 import logo from "./icon.png";
@@ -44,7 +44,13 @@ function Brand() {
 }
 
 export default function Home() {
-  const available = existsSync(join(process.cwd(), "public", "kajio.apk"));
+  // Une URL externe (p. ex. release) prime sur le fichier local. Sans Git LFS
+  // activé côté hébergeur, public/kajio.apk ne contient que le pointeur (~130 o).
+  const externalApkUrl = process.env.NEXT_PUBLIC_KAJIO_APK_URL?.trim();
+  const apkUrl = externalApkUrl?.startsWith("https://") ? externalApkUrl : undefined;
+  const apkPath = join(process.cwd(), "public", "kajio.apk");
+  const available = apkUrl !== undefined
+    || (existsSync(apkPath) && statSync(apkPath).size > 10_000);
   const download = (
     <>
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -71,7 +77,11 @@ export default function Home() {
             <h1>Maîtrisez vos <br />dépenses. <br />Donnez vie à <br /><span>vos projets.</span></h1>
             <p>Banque, espèces, Mobile Money : Kajio réunit vos soldes, détaille vos dépenses par catégorie et vous montre combien il vous reste à épargner pour chaque projet.</p>
             {available ? (
-              <a className="button download" href="/kajio.apk" download>{download}</a>
+              apkUrl ? (
+                <a className="button download" href={apkUrl}>{download}</a>
+              ) : (
+                <a className="button download" href="/kajio.apk" download>{download}</a>
+              )
             ) : (
               <button className="button download" disabled aria-describedby="statut">{download}</button>
             )}
