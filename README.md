@@ -18,7 +18,11 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Publication de Kajio
+
+Déposer l’APK Android signé sous `public/kajio.apk` avant `pnpm build`, puis redéployer en incluant le dossier `public`. L’APK dépasse la limite de 100 Mio de GitHub et est ignoré par Git : il faut le fournir séparément à chaque environnement de compilation. Sans ce fichier, le bouton de téléchargement reste désactivé.
+
+Le formulaire ouvre un brouillon dans la messagerie du visiteur (`mailto:`) ; le site n’envoie ni ne stocke les messages.
 
 ## Learn More
 
