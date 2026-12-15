@@ -20,7 +20,7 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 ## Publication de Kajio
 
-Déposer l’APK Android signé sous `public/kajio.apk` avant `pnpm build`, puis redéployer en incluant le dossier `public`. L’APK dépasse la limite de 100 Mio de GitHub et est ignoré par Git : il faut le fournir séparément à chaque environnement de compilation. Sans ce fichier, le bouton de téléchargement reste désactivé.
+L’APK Android signé est versionné sous `public/kajio.apk` via Git LFS, car il dépasse la limite de 100 Mio de GitHub pour les fichiers classiques. Après un clone, récupérer le binaire réel avec `git lfs pull` (Git LFS installé) avant `pnpm build`. Sans ce fichier, le bouton de téléchargement reste désactivé.
 
 Le formulaire ouvre un brouillon dans la messagerie du visiteur (`mailto:`) ; le site n’envoie ni ne stocke les messages.
 
