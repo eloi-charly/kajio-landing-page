@@ -44,13 +44,17 @@ function Brand() {
 }
 
 export default function Home() {
-  // Une URL externe (p. ex. release) prime sur le fichier local. Sans Git LFS
-  // activé côté hébergeur, public/kajio.apk ne contient que le pointeur (~130 o).
+  // Priorité : URL externe explicite, puis fichier local réel, puis objet
+  // Git LFS servi par GitHub. Sans LFS activé côté hébergeur, public/kajio.apk
+  // ne contient que le pointeur (~130 o) au lieu du binaire.
   const externalApkUrl = process.env.NEXT_PUBLIC_KAJIO_APK_URL?.trim();
-  const apkUrl = externalApkUrl?.startsWith("https://") ? externalApkUrl : undefined;
   const apkPath = join(process.cwd(), "public", "kajio.apk");
-  const available = apkUrl !== undefined
-    || (existsSync(apkPath) && statSync(apkPath).size > 10_000);
+  const localApkAvailable = existsSync(apkPath) && statSync(apkPath).size > 10_000;
+  const apkUrl = externalApkUrl?.startsWith("https://")
+    ? externalApkUrl
+    : localApkAvailable
+      ? "/kajio.apk"
+      : "https://media.githubusercontent.com/media/eloi-charly/kajio-landing-page/master/public/kajio.apk";
   const download = (
     <>
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -76,16 +80,8 @@ export default function Home() {
           <div>
             <h1>Maîtrisez vos <br />dépenses. <br />Donnez vie à <br /><span>vos projets.</span></h1>
             <p>Banque, espèces, Mobile Money : Kajio réunit vos soldes, détaille vos dépenses par catégorie et vous montre combien il vous reste à épargner pour chaque projet.</p>
-            {available ? (
-              apkUrl ? (
-                <a className="button download" href={apkUrl}>{download}</a>
-              ) : (
-                <a className="button download" href="/kajio.apk" download>{download}</a>
-              )
-            ) : (
-              <button className="button download" disabled aria-describedby="statut">{download}</button>
-            )}
-            <small id="statut">{available ? "Fichier APK" : "APK bientôt disponible"} · 14 jours d’essai gratuit</small>
+            <a className="button download" href={apkUrl} download={apkUrl === "/kajio.apk" ? true : undefined}>{download}</a>
+            <small id="statut">Fichier APK · 14 jours d’essai gratuit</small>
           </div>
           <Image className="visual" src={phones} preload unoptimized
             alt="Deux écrans de Kajio : historique des transactions à gauche, comptes, objectif d’épargne et évolution sur six mois à droite." />
