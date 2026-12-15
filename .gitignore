@@ -19,6 +19,7 @@
 
 # production
 /build
+/public/kajio.apk
 
 # misc
 .DS_Store
