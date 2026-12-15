@@ -20,7 +20,7 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 ## Publication de Kajio
 
-L’APK Android signé est versionné sous `public/kajio.apk` via Git LFS, car il dépasse la limite de 100 Mio de GitHub pour les fichiers classiques. Après un clone, récupérer le binaire réel avec `git lfs pull` (Git LFS installé) avant `pnpm build`. Le bouton de téléchargement ne s’active que si le binaire réel est présent au moment du build (un simple pointeur LFS, ~130 o, le laisse désactivé) ; une URL externe en `https://` peut être fournie via la variable `NEXT_PUBLIC_KAJIO_APK_URL` et prend alors le relais. Voir [DEPLOYMENT.md](DEPLOYMENT.md).
+L’APK Android signé est versionné sous `public/kajio.apk` via Git LFS, car il dépasse la limite de 100 Mio de GitHub pour les fichiers classiques. Après un clone, récupérer le binaire réel avec `git lfs pull` (Git LFS installé) avant `pnpm build`. Le bouton de téléchargement choisit sa cible par priorité : variable `NEXT_PUBLIC_KAJIO_APK_URL` (URL en `https://`), puis fichier local réel, puis l’objet Git LFS servi par GitHub lorsque le build ne contient que le pointeur (~130 o, cas d’un hébergeur sans LFS activé). Voir [DEPLOYMENT.md](DEPLOYMENT.md).
 
 Le formulaire ouvre un brouillon dans la messagerie du visiteur (`mailto:`) ; le site n’envoie ni ne stocke les messages.
 
@@ -36,7 +36,8 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 ## Déploiement
 
 Le projet est configuré pour Vercel (`vercel.json`) et se déploie par
-l’intégration Git. Git LFS doit être activé dans les réglages Git du projet
-Vercel, faute de quoi seul le pointeur LFS de l’APK serait déployé. Procédure
+l’intégration Git. Activer Git LFS dans les réglages Git du projet Vercel
+permet de servir l’APK depuis le domaine du site ; sans cela, le bouton
+bascule sur l’objet LFS GitHub. Procédure
 complète (première mise en ligne, source de l’APK, quotas, dépannage) :
 [DEPLOYMENT.md](DEPLOYMENT.md).
