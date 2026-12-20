@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const title = "Kajio – Application de gestion du budget familial sur Android";
-const description = "Suivez vos dépenses en ariary, vos comptes Mobile Money et vos objectifs d’épargne avec Kajio. Vos données restent sur votre téléphone. Essai gratuit de 14 jours.";
+const title = "Kajio — Le budget familial, clair et simple sur Android";
+const description = "Revenus, dépenses, Mobile Money, épargne : Kajio clarifie le budget du foyer et vous aide à avancer vers vos projets. Données sur votre téléphone, essai gratuit de 14 jours.";
 export const metadata: Metadata = {
   title,
   description,
