@@ -60,8 +60,16 @@ export default function Home() {
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
         <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
       </svg>
-      Télécharger pour Android
+      Télécharger v0.2
     </>
+  );
+  const playStore = (
+    <svg aria-hidden="true" focusable="false" width="18" height="20" viewBox="0 0 28.99 31.99">
+      <path d="M13.54 15.28.12 29.34a3.66 3.66 0 0 0 5.33 2.16l15.1-8.6Z" fill="#EA4335" />
+      <path d="m27.11 12.89-6.53-3.74-7.35 6.45 7.38 7.28 6.48-3.7a3.54 3.54 0 0 0 1.5-4.79 3.62 3.62 0 0 0-1.5-1.5Z" fill="#FBBC04" />
+      <path d="M.12 2.66a3.57 3.57 0 0 0-.12.92v24.84a3.57 3.57 0 0 0 .12.92L14 15.64Z" fill="#4285F4" />
+      <path d="m13.64 16 6.94-6.85L5.5.51A3.73 3.73 0 0 0 3.63 0 3.64 3.64 0 0 0 .12 2.65Z" fill="#34A853" />
+    </svg>
   );
   return (
     <div className="wrap" id="accueil">
@@ -80,8 +88,11 @@ export default function Home() {
           <div>
             <h1>Maîtrisez vos <br />dépenses. <br />Donnez vie à <br /><span>vos projets.</span></h1>
             <p>Banque, espèces, Mobile Money : Kajio réunit vos soldes, détaille vos dépenses par catégorie et vous montre combien il vous reste à épargner pour chaque projet.</p>
-            <a className="button download" href={apkUrl} download={apkUrl === "/kajio.apk" ? true : undefined}>{download}</a>
-            <small id="statut">Fichier APK · 14 jours d’essai gratuit</small>
+            <div className="actions">
+              <a className="button download" href={apkUrl} download={apkUrl === "/kajio.apk" ? "Kajio 0.2.apk" : undefined}>{download}</a>
+              <span className="button outline playstore" aria-disabled="true">{playStore}Bientôt sur Google Play</span>
+            </div>
+            <small id="statut">Fichier APK v0.2 · Android · 14 jours d’essai gratuit</small>
           </div>
           <Image className="visual" src={phones} preload unoptimized
             alt="Deux écrans de Kajio : historique des transactions à gauche, comptes, objectif d’épargne et évolution sur six mois à droite." />
