@@ -46,7 +46,7 @@ Configuration versionnée dans `vercel.json` : framework Next.js,
 
   ```bash
   curl -sI https://<votre-domaine>/kajio.apk | grep -i content-length
-  # attendu pour l'APK actuel : 118082909
+  # attendu pour l'APK actuel : 119289265
   ```
 
   Sinon, le bouton pointe vers l'objet LFS GitHub, à vérifier de même :
@@ -104,7 +104,7 @@ Sur le plan gratuit Hobby ([limites](https://vercel.com/docs/limits)) :
 - dépassement atteint → le service est mis en pause jusqu'à 30 jours
   (pas d'achat de quota supplémentaire sur Hobby).
 
-L'APK actuel (112,6 Mio, 118 082 909 octets) représente à lui seul
+L'APK actuel (113,8 Mio, 119 289 265 octets) représente à lui seul
 **~900 téléchargements complets** par mois lorsqu'il est servi depuis
 Vercel (source 2). Via l'URL externe ou le repli GitHub (sources 1 et 3), ces
 téléchargements ne consomment pas ce quota. Si le volume devait approcher

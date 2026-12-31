@@ -60,7 +60,7 @@ export default function Home() {
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
         <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
       </svg>
-      Télécharger v0.2
+      Télécharger v0.4
     </>
   );
   const playStore = (
@@ -89,7 +89,7 @@ export default function Home() {
             <h1>Sachez où part <br />votre argent. <br />Avancez vers <br /><span>vos projets.</span></h1>
             <p>Kajio réunit vos comptes bancaires, vos espèces et votre Mobile Money pour suivre, chaque jour, les entrées et les sorties du foyer. Vous voyez où passe l’argent — et combien il vous reste pour vos projets.</p>
             <div className="actions">
-              <a className="button download" href={apkUrl} download={apkUrl === "/kajio.apk" ? "Kajio 0.2.apk" : undefined}>{download}</a>
+              <a className="button download" href={apkUrl} download={apkUrl === "/kajio.apk" ? "Kajio 0.4.apk" : undefined}>{download}</a>
               <span className="button outline playstore" aria-disabled="true">{playStore}Bientôt sur Google Play</span>
             </div>
           </div>
