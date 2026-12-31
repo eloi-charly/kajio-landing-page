@@ -35,9 +35,10 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Déploiement
 
-Le projet est configuré pour Vercel (`vercel.json`) et se déploie par
-l’intégration Git. Activer Git LFS dans les réglages Git du projet Vercel
-permet de servir l’APK depuis le domaine du site ; sans cela, le bouton
-bascule sur l’objet LFS GitHub. Procédure
-complète (première mise en ligne, source de l’APK, quotas, dépannage) :
-[DEPLOYMENT.md](DEPLOYMENT.md).
+Le projet est configuré pour Netlify (`netlify.toml`) et se déploie par
+l’intégration Git (push sur `master`). Le nom de site visé est `kajio`
+(`https://kajio.netlify.app`, à définir dans les réglages Netlify si
+disponible). Si le build ne récupère que le pointeur Git LFS de l’APK, le
+bouton de téléchargement bascule automatiquement sur l’objet LFS GitHub.
+Procédure complète (première mise en ligne, source de l’APK, quotas,
+dépannage) : [DEPLOYMENT.md](DEPLOYMENT.md).

@@ -1,18 +1,16 @@
-# Déploiement Vercel
+# Déploiement Netlify
 
-Le site est déployé par **l'intégration Git de Vercel** (build distant à chaque
-push) : c'est la voie adaptée ici, car le déploiement direct en CLI
-(`vercel deploy`) est limité à 100 Mo de fichiers source sur le plan Hobby,
-alors que l'APK seul fait ~112,6 Mio. Aucun pipeline CI supplémentaire n'est
-nécessaire.
+Le site est déployé sur **Netlify** via l'intégration Git (build à chaque push).
+C'est la voie adaptée ici : l'APK (~114 Mio) est versionné avec Git LFS et le
+déploiement CLI direct n'est pas nécessaire.
 
-Configuration versionnée dans `vercel.json` : framework Next.js,
-`pnpm install --frozen-lockfile`, `pnpm build`. Node.js >= 20.9 est requis
-(champ `engines` de `package.json`).
+Configuration versionnée dans `netlify.toml` : `pnpm build`, publication
+`.next`, Node.js 20. Node.js >= 20.9 est aussi requis par
+`package.json` (`engines`).
 
 ## Prérequis
 
-- Un compte Vercel et un accès au dépôt GitHub du projet.
+- Un compte Netlify et un accès au dépôt GitHub du projet.
 - Le commit de l'APK (Git LFS) poussé sur le dépôt distant :
 
   ```bash
@@ -22,34 +20,32 @@ Configuration versionnée dans `vercel.json` : framework Next.js,
 
 ## Première mise en ligne
 
-1. Sur [vercel.com/new](https://vercel.com/new), importer le dépôt GitHub.
-   Vercel détecte Next.js (conforme à `vercel.json`) : laisser le répertoire
-   racine et les réglages par défaut.
-2. **Activer Git LFS (recommandé)** : dans le projet Vercel, *Settings → Git →
-   Git Large File Storage*, activer l'option. Sans cela, le build ne reçoit
-   que le pointeur LFS (~130 o) : le bouton bascule alors automatiquement sur
-   l'objet LFS servi par GitHub (voir « Source de l'APK »), mais l'adresse
-   propre `/kajio.apk` du site ne sert que le pointeur.
-3. **Redéployer** après l'activation de Git LFS : *Deployments → ⋯ → Redeploy*,
-   en décochant l'utilisation du cache de build existant (le premier
-   déploiement a pu mettre le pointeur en cache).
-4. La branche par défaut du dépôt (`master`) devient la branche de
-   production : chaque push y déclenche un déploiement de production, les
-   autres branches donnent des URL de prévisualisation.
+1. Sur [app.netlify.com/start](https://app.netlify.com/start), importer le
+   dépôt GitHub. Netlify détecte Next.js ; vérifier :
+   - **Build command** : `pnpm build`
+   - **Publish directory** : `.next` (géré par le runtime Next.js de Netlify)
+2. **Nom du site** : dans *Site configuration → Site details → Change site
+   name*, définir `kajio` pour obtenir `https://kajio.netlify.app` (si le nom
+   est disponible).
+3. **Git LFS** : l'APK est suivi par Git LFS. S'assurer que les fichiers LFS
+   sont bien récupérés pendant le build. Si le build ne reçoit que le pointeur
+   LFS (~130 o), le bouton bascule automatiquement sur l'objet LFS servi par
+   GitHub (voir « Source de l'APK »), mais l'adresse `/kajio.apk` du site ne
+   servira que le pointeur.
+4. La branche `master` est la branche de production : chaque push déclenche un
+   déploiement. Les autres branches/PR peuvent donner des Deploy Previews.
 
 ## Vérifications après déploiement
 
-- La page se charge et le bouton « Télécharger pour Android » est actif
-  (sinon, voir Dépannage).
-- L'APK téléchargé par le bouton est le binaire complet et non le pointeur
-  LFS. Si Git LFS est activé chez Vercel, il est servi depuis le domaine :
+- La page se charge et le bouton « Télécharger pour Android » est actif.
+- L'APK téléchargé est le binaire complet (pas le pointeur LFS) :
 
   ```bash
-  curl -sI https://<votre-domaine>/kajio.apk | grep -i content-length
+  curl -sI https://kajio.netlify.app/kajio.apk | grep -i content-length
   # attendu pour l'APK actuel : 119289265
   ```
 
-  Sinon, le bouton pointe vers l'objet LFS GitHub, à vérifier de même :
+  Si le bouton utilise le repli GitHub, vérifier aussi :
 
   ```bash
   curl -sI https://media.githubusercontent.com/media/eloi-charly/kajio-landing-page/master/public/kajio.apk | grep -i content-length
@@ -67,12 +63,12 @@ Le bouton choisit sa cible par priorité :
    présent au build sous sa forme binaire réelle ;
 3. l'objet Git LFS servi par GitHub
    (`media.githubusercontent.com/media/eloi-charly/kajio-landing-page/master/public/kajio.apk`),
-   utilisé automatiquement quand le build ne contient que le pointeur LFS —
-   c'est le cas d'un déploiement Vercel sans LFS activé. Cette URL suppose
-   le dépôt public ; la variable ci-dessous permet de la remplacer.
+   utilisé automatiquement quand le build ne contient que le pointeur LFS.
+   Cette URL suppose le dépôt public ; la variable ci-dessous permet de la
+   remplacer.
 
 Pour imposer une URL externe sans changer le code, définir dans
-*Settings → Environment Variables* (environnements Production et Preview) :
+*Site configuration → Environment variables* :
 
 ```txt
 NEXT_PUBLIC_KAJIO_APK_URL=https://<url-directe-de-l-apk>
@@ -80,9 +76,7 @@ NEXT_PUBLIC_KAJIO_APK_URL=https://<url-directe-de-l-apk>
 
 Les variables `NEXT_PUBLIC_` sont figées au moment du build : après tout
 changement, redéployer. Seules les URL en `https://` sont acceptées ; toute
-autre valeur est ignorée au profit des sources suivantes. Servir l'APK
-depuis Vercel consomme le quota de transfert (voir ci-dessous) ; les sources
-1 et 3 l'évitent.
+autre valeur est ignorée au profit des sources suivantes.
 
 ## Mettre à jour l'APK
 
@@ -96,44 +90,28 @@ git push origin master   # téléverse l'objet LFS et déclenche le déploiement
 Vérifier ensuite la taille servie (commande ci-dessus) avec la nouvelle
 valeur attendue.
 
-## Quotas Hobby à surveiller
+## Quotas à surveiller
 
-Sur le plan gratuit Hobby ([limites](https://vercel.com/docs/limits)) :
-
-- **100 Gio** de transfert par mois, **1 000 000** de requêtes CDN ;
-- dépassement atteint → le service est mis en pause jusqu'à 30 jours
-  (pas d'achat de quota supplémentaire sur Hobby).
-
-L'APK actuel (113,8 Mio, 119 289 265 octets) représente à lui seul
-**~900 téléchargements complets** par mois lorsqu'il est servi depuis
-Vercel (source 2). Via l'URL externe ou le repli GitHub (sources 1 et 3), ces
-téléchargements ne consomment pas ce quota. Si le volume devait approcher
-cette limite dans le premier cas, basculer sur une source externe (section
-précédente) ou passer au plan Pro.
-
-Rappel contractuel : les conditions Vercel réservent le plan Hobby à un
-usage personnel ou **non commercial** ([Terms, §4](https://vercel.com/legal/terms)).
-Ce site promeut une application avec activation payante : pour la production
-commerciale, prévoir le plan Pro ou un hébergeur autorisant l'usage
-commercial.
+L'APK actuel (113,8 Mio, 119 289 265 octets) est un fichier lourd. Le servir
+depuis le domaine Netlify consomme de la bande passante. Via une URL externe
+ou le repli GitHub (sources 1 et 3), ces téléchargements ne consomment pas la
+bande passante Netlify. Vérifier les limites du plan Netlify utilisé et
+privilégier une source externe si le volume de téléchargements augmente.
 
 ## Dépannage
 
 | Symptôme | Cause probable | Action |
 |---|---|---|
-| Bouton inactif (« APK bientôt disponible », ancien déploiement) | Déploiement construit avant le repli GitHub, avec le seul pointeur LFS | Redéployer la version actuelle du code ; le bouton pointera alors vers l'objet LFS GitHub |
-| L'adresse `/kajio.apk` du site renvoie un petit texte | Git LFS inactif dans le projet Vercel : seul le pointeur est servi sur le domaine | L'usage normal passe par le bouton (repli GitHub) ; pour servir le binaire depuis le domaine, activer Git LFS dans *Settings → Git* puis redéployer sans cache, et vérifier `content-length` |
-| `vercel deploy` (CLI) échoue sur la taille | Limite d'upload source de 100 Mo (Hobby) dépassée par l'APK | Déployer via l'intégration Git, pas en CLI direct |
+| Bouton inactif (« APK bientôt disponible ») | Déploiement sans binaire APK réel ni repli fonctionnel | Vérifier que le code actuel est déployé ; le bouton doit pointer vers l'objet LFS GitHub en repli |
+| L'adresse `/kajio.apk` du site renvoie un petit texte | Git LFS inactif au build : seul le pointeur est servi | Vérifier la récupération LFS au build ; sinon le repli GitHub couvre le téléchargement via le bouton |
 | Changement de variable sans effet | `NEXT_PUBLIC_` est figé au build | Redéployer après modification |
-| Site mis en pause | Quota Hobby dépassé (souvent les téléchargements d'APK) | Attendre la remise à zéro, passer en Pro ou servir l'APK via URL externe |
+| Build échoue sur la version Node | Node trop ancien | Vérifier `NODE_VERSION=20` (netlify.toml) et `engines` dans package.json |
 
-En cas de déploiement défectueux, le rollback instantané de Vercel permet de
-repointer le domaine de production sur un déploiement précédent, sans
-rebuild.
+En cas de déploiement défectueux, Netlify permet de republier un déploiement
+précédent depuis *Deploys*.
 
 ## Références
 
-- [Tarifs et plan Hobby](https://vercel.com/pricing) ·
-  [Documentation du plan Hobby](https://vercel.com/docs/plans/hobby)
-- [Git LFS chez Vercel](https://vercel.com/docs/project-configuration/git-settings)
-- [Limites des plans](https://vercel.com/docs/limits)
+- [Next.js sur Netlify](https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/overview/)
+- [Configuration de build Netlify](https://docs.netlify.com/build/configure-builds/overview/)
+- [Variables d'environnement Netlify](https://docs.netlify.com/build/environment-variables/overview/)
