@@ -29,7 +29,7 @@ Le formulaire ouvre un brouillon dans la messagerie du visiteur (`mailto:`) ; le
 La politique de confidentialité de l’application Kajio est une page web
 standard (HTML, pas un PDF), accessible publiquement sur le site :
 
-`https://kajio.netlify.app/privacy`
+`https://kajio-landing-page.vercel.app/privacy`
 
 La page est générée par la route `/privacy` (`app/privacy/page.tsx`) et est
 liée depuis la page d’accueil (section « Confidentialité », pied de page).
