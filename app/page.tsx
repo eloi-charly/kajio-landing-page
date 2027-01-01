@@ -1,6 +1,7 @@
 import { existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 import Image from "next/image";
+import Link from "next/link";
 import logo from "./icon.png";
 import phones from "./telephones.webp";
 import Contact from "./contact";
@@ -118,6 +119,7 @@ export default function Home() {
         <section className="privacy split" id="confidentialite">
           <h2>Votre budget vous appartient.</h2>
           <p>Vos comptes, vos dépenses, vos projets : ces informations sont personnelles. Kajio les enregistre sur votre téléphone et fonctionne sans connexion — rien n’est envoyé dans le cloud.</p>
+          <p>La politique de confidentialité complète est disponible sur la <Link href="/privacy">page Politique de confidentialité</Link>.</p>
         </section>
         <section className="block split" id="faq">
           <h2>Questions fréquentes</h2>
@@ -150,12 +152,14 @@ export default function Home() {
             <strong>Aide et contact</strong>
             <a href="#faq">Questions fréquentes</a>
             <a href="#contact">Contact et avis</a>
+            <Link href="/privacy">Politique de confidentialité</Link>
             <a href={whatsapp}>WhatsApp</a>
           </nav>
         </div>
         <div className="copyright">
           <span>© 2026 Kajio. Tous droits réservés.</span>
           <a href="#confidentialite">Confidentialité</a>
+          <Link href="/privacy">Politique de confidentialité</Link>
           <a href="#accueil">Retour en haut ↑</a>
         </div>
       </footer>

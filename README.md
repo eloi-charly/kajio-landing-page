@@ -24,6 +24,19 @@ L’APK Android signé est versionné sous `public/kajio.apk` via Git LFS, car i
 
 Le formulaire ouvre un brouillon dans la messagerie du visiteur (`mailto:`) ; le site n’envoie ni ne stocke les messages.
 
+## Politique de confidentialité
+
+La politique de confidentialité de l’application Kajio est une page web
+standard (HTML, pas un PDF), accessible publiquement sur le site :
+
+`https://kajio.netlify.app/privacy`
+
+La page est générée par la route `/privacy` (`app/privacy/page.tsx`) et est
+liée depuis la page d’accueil (section « Confidentialité », pied de page).
+L’application Android (`kajio/budget`) ouvre le même lien depuis le profil
+(« Aide et contact »). À renseigner dans Play Console, dans la section
+« App content » → « Politique ».
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
