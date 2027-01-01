@@ -58,7 +58,7 @@ export default function PrivacyPolicyPage() {
         <nav aria-label="Navigation principale">
           <Link href="/">Accueil</Link>
           <Link href="/#fonctionnalites">Fonctionnalités</Link>
-          <Link href="/#confidentialite" className="nav-active">Confidentialité</Link>
+          <Link href="/privacy">Retour à la politique de confidentialité</Link>
           <Link href="/#faq">FAQ</Link>
         </nav>
       </header>
@@ -198,7 +198,7 @@ export default function PrivacyPolicyPage() {
         </div>
         <div className="copyright">
           <span>© 2026 Kajio. Tous droits réservés.</span>
-          <Link href="/#confidentialite">Confidentialité</Link>
+          <Link href="/privacy">Retour à la politique de confidentialité</Link>
           <Link href="/privacy">Politique de confidentialité</Link>
           <Link href="/#accueil">Retour en haut ↑</Link>
         </div>

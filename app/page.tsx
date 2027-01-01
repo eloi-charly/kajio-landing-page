@@ -79,7 +79,7 @@ export default function Home() {
         <Brand />
         <nav aria-label="Navigation principale">
           <a href="#fonctionnalites">Fonctionnalités</a>
-          <a href="#confidentialite">Confidentialité</a>
+          <Link href="/privacy">Confidentialité</Link>
           <a href="#faq">FAQ</a>
         </nav>
         <a className="button" href="#contact"><span>Nous contacter</span><span>Contact</span></a>
@@ -158,7 +158,7 @@ export default function Home() {
         </div>
         <div className="copyright">
           <span>© 2026 Kajio. Tous droits réservés.</span>
-          <a href="#confidentialite">Confidentialité</a>
+          <Link href="/privacy">Confidentialité</Link>
           <Link href="/privacy">Politique de confidentialité</Link>
           <a href="#accueil">Retour en haut ↑</a>
         </div>
